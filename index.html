@@ -50,7 +50,7 @@
 
 <section id="video"><div class="wrap">
   <h2>Video</h2>
-  <div class="yt" id="yt"><a href="https://youtu.be/5BZ2FyyKBeo"><img src="static/img/video.jpg" alt="Watch the 4-minute WACV 2027 video" width="1280" height="720"><span aria-hidden="true"></span></a></div>
+  <div class="yt" id="yt"><a href="https://youtu.be/5BZ2FyyKBeo"><img src="static/img/video.jpg" alt="Watch the 4-minute WACV 2027 video" loading="lazy" width="1280" height="720"><span aria-hidden="true"></span></a></div>
   <p class="cap center">4 minutes, narrated, with captions.</p>
 </div></section>
 
@@ -119,7 +119,7 @@
       <p>Choose poses from the driving video that differ most from each other and from the photo.</p></div>
     <div class="step"><h3>2. Generate, keep the best</h3><div class="strip cands" id="cands"></div>
       <p>An image model draws the person in each pose several times. The closest face match is kept. Here, four of the eight add a print her top doesn't have.</p></div>
-    <div class="step"><h3>3. Train on still clips</h3><div class="strip still"><img src="static/img/gen3.jpg" alt="" loading="lazy"><img src="static/img/gen3.jpg" alt="" loading="lazy"><img src="static/img/gen3.jpg" alt="" loading="lazy"><img src="static/img/gen3.jpg" alt="" loading="lazy"></div>
+    <div class="step"><h3>3. Train on still clips</h3><div class="strip still"><img src="static/img/still.jpg" alt="" loading="lazy"><img src="static/img/still.jpg" alt="" loading="lazy"><img src="static/img/still.jpg" alt="" loading="lazy"><img src="static/img/still.jpg" alt="" loading="lazy"></div>
       <p>Each picture becomes a clip that doesn't move, with its pose held still too. So a small adapter learns how she looks, not to stand still.</p></div>
   </div>
   <p class="cap center">Still clips come from earlier work, <a href="https://arxiv.org/abs/2407.08674">Still-Moving</a>. Holding the pose still as well is what lets us use them without any real video.</p>
