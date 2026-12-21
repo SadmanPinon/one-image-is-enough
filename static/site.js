@@ -58,7 +58,13 @@ if (!calm) new IntersectionObserver(e => e[0].isIntersecting ? op.play().catch((
 (CAND.scores || []).forEach((s, i) => { const d = document.createElement('div'); d.className = i === CAND.kept ? 'yes' : 'no'; d.innerHTML = `<img src="${url(`static/img/cand${i}.jpg`)}" alt="" loading="lazy"><span>${s.toFixed(2)}</span>`; $('#cands').append(d); });
 $('#copy').onclick = e => navigator.clipboard.writeText($('#bib').textContent).then(() => { e.target.textContent = 'Copied'; setTimeout(() => e.target.textContent = 'Copy', 1500); });
 // ---- the video: starts muted when it scrolls into view on a computer (its captions are part of the picture); on a phone, on tap
-const yt = $('#yt'), embed = m => { yt.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${YOUTUBE}?autoplay=1&mute=${m}&playsinline=1&rel=0" title="One Image Is Enough, WACV 2027 video" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>`; auto.disconnect(); };
+// YouTube turns its automatic captions on when a video starts muted; ours are already in the picture, so switch those off
+const quiet = f => {
+  const say = m => f.contentWindow.postMessage(JSON.stringify(m), '*');
+  f.onload = () => say({event: 'listening', id: 1});
+  addEventListener('message', e => { if (e.source === f.contentWindow) { say({event: 'command', func: 'unloadModule', args: ['captions']}); say({event: 'command', func: 'setOption', args: ['captions', 'track', {}]}); } });
+};
+const yt = $('#yt'), embed = m => { yt.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${YOUTUBE}?autoplay=1&mute=${m}&playsinline=1&rel=0&enablejsapi=1&origin=${encodeURIComponent(location.origin)}" title="One Image Is Enough, WACV 2027 video" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>`; auto.disconnect(); quiet(yt.firstChild); };
 const auto = new IntersectionObserver(e => { if (e[0].isIntersecting) embed(1); }, {threshold: 0.6});
 yt.onclick = e => { e.preventDefault(); embed(0); };
 if (!calm && matchMedia('(hover: hover) and (min-width: 821px)').matches) auto.observe(yt);
