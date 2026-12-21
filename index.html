@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>One Image Is Enough: Personalizing Human Video Diffusion at Test Time</title>
+<meta name="description" content="From one photo, generate the training pictures that are missing, adapt a video model to them, and animate the person.">
+<meta name="author" content="Sadman Rakib Pinon, Adamo Orsini, Yanis Falaki, Linlian Jiang, Jacob Kingi, Yang Wang, Xinxin Zuo">
+<meta property="og:type" content="article">
+<meta property="og:title" content="One Image Is Enough (WACV 2027)">
+<meta property="og:description" content="From one photo, generate the training pictures that are missing, adapt a video model to them, and animate the person.">
+<meta property="og:url" content="https://sadmanpinon.github.io/one-image-is-enough/">
+<meta property="og:image" content="https://sadmanpinon.github.io/one-image-is-enough/static/img/video.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%277%27 fill=%27%23C2570C%27/%3E%3Cpath d=%27M13 10l4-2v16%27 fill=%27none%27 stroke=%27white%27 stroke-width=%273.5%27/%3E%3C/svg%3E">
+<link rel="stylesheet" href="static/css/fonts.css">
+<link rel="stylesheet" href="static/css/site.css">
+</head>
+<body>
+<main>
+
+<header class="hero"><div class="wrap">
+  <h1>One Image Is Enough</h1>
+  <p class="sub">Self-Generated Supervision for Personalizing Human Video Diffusion at Test Time</p>
+  <div class="authors">
+    <span><a href="https://srpinon.com">Sadman Rakib Pinon</a><sup>1,2</sup>,</span>
+    <span><a href="https://adamoorsini.com">Adamo Orsini</a><sup>1,2</sup>,</span>
+    <span>Yanis Falaki<sup>1</sup>,</span>
+    <span><a href="https://linlianjiang.github.io">Linlian Jiang</a><sup>1,2</sup>,</span>
+    <span><a href="https://www.linkedin.com/in/jacob-kingi-664948167/">Jacob Kingi</a><sup>1,2</sup>,</span>
+    <span><a href="https://mila.quebec/en/directory/yang-wang">Yang Wang</a><sup>1,2&dagger;</sup>,</span>
+    <span><a href="https://www.concordia.ca/faculty/xinxin-zuo.html">Xinxin Zuo</a><sup>1&dagger;</sup></span>
+  </div>
+  <p class="affils"><span><sup>1</sup>Concordia University</span> <span><sup>2</sup>Mila &ndash; Quebec AI Institute</span> <span><sup>&dagger;</sup>Corresponding authors</span></p>
+  <div class="logos"><span class="lockup"><img src="static/img/concordia_c.svg" alt="" width="36" height="36"><b>Concordia</b></span><img src="static/img/mila_purple.svg" alt="Mila" width="122" height="36"><span class="venue">WACV 2027</span></div>
+  <nav class="links">
+    <a class="btn" href="https://arxiv.org/abs/2611.02964">Paper</a>
+    <a class="btn off" aria-disabled="true">Code soon</a>
+    <a class="btn" id="vbtn" href="#video">Video</a>
+  </nav>
+
+  <div class="story" role="img" aria-label="One photo becomes four generated frames, then a video">
+    <figure><div class="ph"><img src="static/img/photo.jpg" alt="The one photo of her"></div><figcaption>One photo</figcaption></figure>
+    <figure><div class="ph four"><img src="static/img/gen1.jpg" alt=""><img src="static/img/gen2.jpg" alt=""><img src="static/img/gen3.jpg" alt=""><img src="static/img/gen4.jpg" alt=""></div><figcaption>Four generated frames</figcaption></figure>
+    <figure><div class="ph"><video id="opening" src="static/img/opening.mp4" poster="static/img/opening.jpg" muted loop playsinline preload="none"></video></div><figcaption>The video</figcaption></figure>
+  </div>
+  <p class="lead">We generate the training pictures one photo is missing, adapt a video model to them, then animate the person.</p>
+</div></header>
+
+<section id="people"><div class="wrap">
+  <h2>All ten test people</h2>
+  <p class="lead">Everyone in the TikTok test set, none left out. Pick a person, then switch between the real video, the base model and ours. The difference is often in the face, so zoom in.</p>
+  <div class="viewer">
+    <div class="player">
+      <div class="stage" id="stage"><video id="pv" muted loop playsinline preload="none"></video><span class="which" id="which">Ours</span></div>
+      <div class="seg" role="group" aria-label="Version"><button data-v="0">Real</button><button data-v="1">Base</button><button data-v="2">Ours</button></div>
+      <div class="tools"><label><input type="checkbox" id="zoom"> Zoom to face</label><button id="play" class="plain">Pause</button></div>
+    </div>
+    <div class="chart">
+      <p class="ch">Face match with the real video <span>higher is better</span></p>
+      <div id="rows"></div>
+      <div class="axis"><i></i><span>0.4</span><span>0.6</span><span>0.8</span><span>1.0</span></div>
+      <p class="key"><b class="dot b"></b> Base <b class="dot o"></b> Ours</p>
+      <p class="cap">Ours is higher for 8 of 10 people. Small gaps can change from one training run to the next.</p>
+    </div>
+  </div>
+
+  <div class="study">
+    <h3>What viewers said</h3>
+    <p class="cap">34 people rated how well the person in each clip matches the photo, without knowing which method made it. 180 ratings per method.</p>
+    <div id="study"></div>
+    <p class="key"><i class="sw s5"></i>5, best <i class="sw s4"></i>4 <i class="sw s3"></i>3 <i class="sw s2"></i>2 <i class="sw s1"></i>1</p>
+  </div>
+</div></section>
+
+<section id="train"><div class="wrap">
+  <h2>What should you train on?</h2>
+  <p class="lead">Same recipe every time, only the training pictures change. Averages over the ten test people.</p>
+  <div class="tbl"><table>
+    <thead><tr><th>Trained on</th><th>Video quality<br><small>FVD, lower is better</small></th><th>Face match<br><small>higher is better</small></th></tr></thead>
+    <tbody>
+      <tr><td>Nothing, the base model</td><td>206.0</td><td>0.597</td></tr>
+      <tr><td>The base model's own videos</td><td>249.4</td><td>0.605</td></tr>
+      <tr><td>Your photo alone</td><td>139.0</td><td>0.608</td></tr>
+      <tr><td>Five real frames</td><td>157.3</td><td>0.615</td></tr>
+      <tr class="us"><td>Your photo and four generated frames</td><td>133.5</td><td>0.617</td></tr>
+    </tbody></table></div>
+  <ul class="advice">
+    <li><b>Start with your photo alone.</b> It needs no image generator and already gives most of the gain in video quality.</li>
+    <li><b>Add generated frames for the best result we measured.</b> The margin over the photo alone is small.</li>
+    <li><b>Don't train on the model's own videos.</b> That made video quality worse.</li>
+  </ul>
+</div></section>
+
+<section id="run"><div class="wrap">
+  <h2>Can I run it?</h2>
+  <p class="lead">Code and weights are in final testing. This is what you will need.</p>
+  <dl class="need">
+    <div><dt>GPU</dt><dd>One 80 GB card for the full pipeline. Training peaks at about 62 GB.</dd></div>
+    <div><dt>Download</dt><dd>About 140 GB of base models. The FLUX models ask you to accept their licence first.</dd></div>
+    <div><dt>Your photo and video</dt><dd>One person, face visible, head to at least the hips. About 10 seconds of driving video.</dd></div>
+    <div><dt>Licence</dt><dd>Code: Apache 2.0. Generator weights: non-commercial, because they build on FLUX.1.</dd></div>
+  </dl>
+  <pre class="cmd">bash scripts/run_subject.sh my_photo.png dance.mp4 work/me --align</pre>
+  <p class="cap center">Only animate people who agreed to it.</p>
+</div></section>
+
+<section id="how"><div class="wrap">
+  <h2>How it works</h2>
+  <div class="steps">
+    <div class="step"><h3>1. Pick poses</h3><div class="strip"><img src="static/img/pose1.jpg" alt="" loading="lazy"><img src="static/img/pose2.jpg" alt="" loading="lazy"><img src="static/img/pose3.jpg" alt="" loading="lazy"><img src="static/img/pose4.jpg" alt="" loading="lazy"></div>
+      <p>Choose poses from the driving video that differ most from each other and from the photo.</p></div>
+    <div class="step"><h3>2. Generate, keep the best</h3><div class="strip cands" id="cands"></div>
+      <p>An image model draws the person in each pose several times. The closest face match is kept. Here, four of the eight add a print her top doesn't have.</p></div>
+    <div class="step"><h3>3. Train on still clips</h3><div class="strip still"><img src="static/img/gen3.jpg" alt="" loading="lazy"><img src="static/img/gen3.jpg" alt="" loading="lazy"><img src="static/img/gen3.jpg" alt="" loading="lazy"><img src="static/img/gen3.jpg" alt="" loading="lazy"></div>
+      <p>Each picture becomes a clip that doesn't move, with its pose held still too. So a small adapter learns how she looks, not to stand still.</p></div>
+  </div>
+  <p class="cap center">Still clips come from earlier work, <a href="https://arxiv.org/abs/2407.08674">Still-Moving</a>. Holding the pose still as well is what lets us use them without any real video.</p>
+</div></section>
+
+<section id="video"><div class="wrap">
+  <h2>The 4-minute video</h2>
+  <a class="yt" id="yt" href="#video"><img src="static/img/video.jpg" alt="Watch the WACV 2027 video" loading="lazy" width="1280" height="720"><span aria-hidden="true"></span></a>
+  <p class="cap center" id="vsoon" hidden>The video will be linked here soon.</p>
+</div></section>
+
+<section id="compare"><div class="wrap narrow">
+  <h2>Comparing against us</h2>
+  <ul class="plain">
+    <li><b>Which base number to use.</b> Under our protocol, UniAnimate-DiT scores FVD 206.0 on TikTok. The 402.14 in Table 1 is quoted from MTVCraft and uses a different protocol.</li>
+    <li><b>Which frames we score.</b> PSNR, SSIM and LPIPS use 24 frames from the start of each clip. Face match, body similarity and FVD use the whole clip.</li>
+    <li><b>How the reported TikTok results were made.</b> Four candidates per pose with the best face match kept, and 100 training steps.</li>
+  </ul>
+  <p class="center"><a class="btn" href="static/data/per_person_tiktok.csv" download>Per-person scores (CSV)</a></p>
+</div></section>
+
+<section id="cite"><div class="wrap narrow">
+  <div class="bibh"><h2>Cite</h2><button class="plain" id="copy">Copy</button></div>
+<pre id="bib">@inproceedings{pinon2027oneimage,
+  title     = {One Image Is Enough: Self-Generated Supervision for Personalizing Human Video Diffusion at Test Time},
+  author    = {Pinon, Sadman Rakib and Orsini, Adamo and Falaki, Yanis and Jiang, Linlian and
+               Kingi, Jacob and Wang, Yang and Zuo, Xinxin},
+  booktitle = {Proceedings of the IEEE/CVF Winter Conference on Applications of Computer Vision (WACV)},
+  year      = {2027}
+}</pre>
+  <p class="cap">Questions, or you appear here and want your clip removed? <a href="mailto:sadmanrakib.pinon@mail.concordia.ca">Write to us</a>.</p>
+</div></section>
+</main>
+<footer><div class="wrap">Page style adapted from the <a href="https://github.com/eliahuhorwitz/Academic-project-page-template">Academic Project Page Template</a>, after <a href="https://nerfies.github.io">Nerfies</a>. Licensed under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</div></footer>
+<script src="static/site.js"></script>
+</body>
+</html>
