@@ -9,7 +9,7 @@ Jacob Kingi<sup>1,2</sup>, Yang Wang<sup>1,2</sup>, Xinxin Zuo<sup>1</sup>
 
 <sup>1</sup>Concordia University &nbsp;&nbsp; <sup>2</sup>Mila – Quebec AI Institute
 
-Paper (coming soon) · [arXiv](https://arxiv.org/abs/2611.02964) · Weights (coming soon)
+[Project page](https://sadmanpinon.github.io/one-image-is-enough) · [Paper (arXiv)](https://arxiv.org/abs/2611.02964) · [Weights (Hugging Face)](https://huggingface.co/SadmanPinon/one-image-is-enough) · [Video](https://youtu.be/5BZ2FyyKBeo)
 
 </div>
 
@@ -37,7 +37,7 @@ Code and weights are being cleaned up and will be released by **December 2026**.
 
 - [x] Paper accepted (WACV 2027)
 - [x] [arXiv preprint](https://arxiv.org/abs/2611.02964)
-- [ ] Project page
+- [x] [Project page](https://sadmanpinon.github.io/one-image-is-enough)
 - [ ] Code & weights
 
 Watch or star the repository to be notified when the release lands.
