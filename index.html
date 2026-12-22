@@ -101,11 +101,11 @@
 
 <section id="run"><div class="wrap">
   <h2>Can I run it?</h2>
-  <p class="lead">Code and weights are in final testing. This is what you will need.</p>
+  <p class="lead">The <a href="https://github.com/SadmanPinon/one-image-is-enough">code</a> and <a href="https://huggingface.co/SadmanPinon/one-image-is-enough">weights</a> are out. This is what you will need.</p>
   <dl class="need">
-    <div><dt>GPU</dt><dd>One 80 GB card for the full pipeline. Training peaks at about 62 GB.</dd></div>
+    <div><dt>GPU</dt><dd>One 80 GB card for the full pipeline. On an H100, a 200-frame clip took about 20 minutes from photo to video.</dd></div>
     <div><dt>Download</dt><dd>About 130 GB of base models. The FLUX models ask you to accept their licence first.</dd></div>
-    <div><dt>Your photo and video</dt><dd>One person, face visible, head to at least the hips. About 10 seconds of driving video.</dd></div>
+    <div><dt>Your photo and video</dt><dd>One person, face visible, head to at least the hips. About 10 seconds of driving video. Strong turns to the side can come out blurred.</dd></div>
     <div><dt>Licence</dt><dd>Code: Apache 2.0. Generator weights: non-commercial, because they build on FLUX.1.</dd></div>
   </dl>
   <pre class="cmd">bash scripts/run_subject.sh my_photo.png dance.mp4 work/me --align</pre>
