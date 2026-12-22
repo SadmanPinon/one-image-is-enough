@@ -1,0 +1,11 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.ipynb_checkpoints/
+work/
+weights/
+*.safetensors
+*.ckpt
+*.pth
+*.onnx
+*.mp4

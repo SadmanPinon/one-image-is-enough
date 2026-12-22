@@ -1,0 +1,31 @@
+# Animator environment (pose prep, ArcFace selection, adapter training, inference). Python 3.10.
+# Install torch first from the PyTorch index that matches your CUDA driver, e.g.:
+#   pip install torch==2.6.0 torchvision==0.21.0 --index-url https://download.pytorch.org/whl/cu126
+# then: pip install -r envs/animator.txt
+# deepface also installs opencv-python, which needs libGL; replace it afterwards:
+#   pip uninstall -y opencv-python opencv-python-headless && pip install opencv-python-headless==4.9.0.80
+# Optional, faster attention: pip install flash-attn==2.8.3 --no-build-isolation
+lightning==2.5.3
+peft==0.17.0
+transformers==4.46.2
+tokenizers==0.20.0
+safetensors==0.5.3
+sentencepiece==0.2.0
+einops==0.8.1
+huggingface_hub==0.36.0
+modelscope==1.29.0
+imageio==2.37.0
+imageio-ffmpeg==0.6.0
+ftfy==6.3.1
+regex==2024.9.11
+tqdm==4.67.1
+numpy==1.26.4
+opencv-python-headless==4.9.0.80
+Pillow==9.5.0
+matplotlib==3.9.0
+onnxruntime==1.17.3
+deepface==0.0.99
+tensorflow==2.17.0
+tf_keras==2.17.0
+mtcnn==1.0.0
+retina-face==0.0.17

@@ -1,0 +1,21 @@
+# Generator environment (FLUX.1 Kontext pseudo frames). Python 3.11.
+# Install torch first from the PyTorch index that matches your CUDA driver, e.g.:
+#   pip install torch==2.9.0 torchvision==0.24.0 --index-url https://download.pytorch.org/whl/cu126
+# then: pip install -r envs/generator.txt
+transformers==4.57.3
+tokenizers==0.22.1
+safetensors==0.5.3
+sentencepiece==0.2.0
+protobuf==5.29.6
+einops==0.8.1
+huggingface_hub==0.36.0
+modelscope==1.32.0
+imageio==2.37.2
+imageio-ffmpeg==0.6.0
+ftfy==6.3.1
+regex==2024.11.6
+tqdm==4.67.1
+typing_extensions==4.15.0
+numpy==1.26.4
+opencv-python-headless==4.9.0.80
+Pillow==9.5.0
